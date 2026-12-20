@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} – {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ description or site.tagline }}" />
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ title or site.title }}" />
+    <meta property="og:description" content="{{ description or site.tagline }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:image" content="{{ site.url }}{{ image or site.ogImage }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Lato:300,400,700&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="site-nav">
+      <div class="container nav-inner">
+        <a class="nav-brand" href="/">{{ site.title }}</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu">
+          {% for item in site.nav %}
+            {% set active = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
+            <li{% if active %} class="active"{% endif %}>
+              <a href="{{ item.url }}">{{ item.label }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <h1>{{ site.title }}</h1>
+          <p>{{ site.tagline }}</p>
+        </a>
+      </div>
+    </header>
+
+    <div class="container main-grid">
+      <main class="content">
+        {{ content | safe }}
+      </main>
+
+      <aside class="sidebar">
+        <section class="widget">
+          <h4 class="widget-title">Calendar</h4>
+          {% set upcoming = collections.events | upcomingEvents %}
+          {% if upcoming.length %}
+            {% for event in upcoming %}
+              <p>
+                <strong>{{ event.data.eventDate | dmy }}</strong>:
+                <a href="{{ event.url }}">{{ event.data.shortTitle or event.data.title }}</a>
+              </p>
+            {% endfor %}
+          {% else %}
+            <p>No upcoming events.</p>
+          {% endif %}
+        </section>
+
+        <section class="widget">
+          <h4 class="widget-title">Links</h4>
+          <ul>
+            {% for link in site.blogroll %}
+              <li>
+                <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; {{ build.year }} W.I.S.V. 'Christiaan Huygens'</p>
+      </div>
+    </footer>
+    <script src="/nav.js" defer></script>
+  </body>
+</html>
