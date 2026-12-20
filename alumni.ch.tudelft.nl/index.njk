@@ -1,0 +1,50 @@
+---
+layout: base.njk
+title: Home
+description: Events, news and membership information for alumni of W.I.S.V. 'Christiaan Huygens'.
+---
+{% set upcoming = collections.events | upcomingEvents %}
+{% set past = collections.events | pastEvents %}
+
+{% if upcoming.length %}
+  <section class="event-list">
+    <h2>Upcoming events</h2>
+    {% for event in upcoming %}
+      <article class="event-card">
+        {% if event.data.image %}
+          <a class="event-card-image" href="{{ event.url }}">
+            <img src="{{ event.data.image }}" alt="{{ event.data.imageAlt or event.data.title }}" />
+          </a>
+        {% endif %}
+        <div class="event-card-body">
+          <h3><a href="{{ event.url }}">{{ event.data.title }}</a></h3>
+          <p class="event-card-date">
+            {{ event.data.eventDate | longDate }}{% if event.data.startTime %} · {{ event.data.startTime }}{% if event.data.endTime %} – {{ event.data.endTime }}{% endif %}{% endif %}
+          </p>
+          {% if event.data.location %}
+            <p class="event-card-location">{{ event.data.location }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% if past.length %}
+  <section class="event-list">
+    <h2>Past events</h2>
+    {% for event in past %}
+      <article class="event-card past">
+        {% if event.data.image %}
+          <a class="event-card-image" href="{{ event.url }}">
+            <img src="{{ event.data.image }}" alt="{{ event.data.imageAlt or event.data.title }}" />
+          </a>
+        {% endif %}
+        <div class="event-card-body">
+          <h3><a href="{{ event.url }}">{{ event.data.title }}</a></h3>
+          <p class="event-card-date">{{ event.data.eventDate | longDate }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}

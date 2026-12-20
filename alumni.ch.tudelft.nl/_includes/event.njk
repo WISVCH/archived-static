@@ -1,0 +1,50 @@
+---
+layout: base.njk
+---
+<article class="event">
+  {% if image %}
+    <div class="event-image">
+      <img src="{{ image }}" alt="{{ imageAlt or title }}" />
+    </div>
+  {% endif %}
+
+  <header class="event-header">
+    <h1>{{ title }}</h1>
+    <p class="event-date">
+      {{ eventDate | longDate }}{% if startTime %} · {{ startTime }}{% if endTime %} – {{ endTime }}{% endif %}{% endif %}
+    </p>
+  </header>
+
+  <div class="event-body">
+    {{ content | safe }}
+  </div>
+
+  <dl class="event-meta">
+    {% if price %}<dt>Price</dt><dd>{{ price }}</dd>{% endif %}
+    {% if location %}<dt>Location</dt><dd>{{ location }}</dd>{% endif %}
+    {% if startTime %}<dt>Time</dt><dd>{{ startTime }}{% if endTime %} – {{ endTime }}{% endif %}</dd>{% endif %}
+  </dl>
+
+  {% if signupUrl %}
+    <p class="signup">
+      <a class="btn" href="{{ signupUrl }}">Sign up</a>
+    </p>
+  {% endif %}
+
+  {% if participants %}
+    <section class="participants">
+      <h2>Who's coming</h2>
+      <ul class="participant-list">
+        {% for name in participants.honorary %}
+          <li><span class="participant-name">{{ name }}</span> <span class="participant-role">honorary member</span></li>
+        {% endfor %}
+        {% for name in participants.coh %}
+          <li><span class="participant-name">{{ name }}</span> <span class="participant-role">CoH</span></li>
+        {% endfor %}
+        {% for name in participants.other %}
+          <li><span class="participant-name">{{ name }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>

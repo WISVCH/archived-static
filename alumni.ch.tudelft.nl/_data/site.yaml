@@ -1,0 +1,26 @@
+title: Constantijn Huygens
+tagline: A website for alumni from W.I.S.V. 'Christiaan Huygens'
+url: https://alumni.ch.tudelft.nl
+ogImage: /images/header.jpg
+nav:
+  - label: About CoH
+    url: /about/
+  - label: The Committee
+    url: /committee/
+  - label: Membership
+    url: /membership/
+  - label: Machazine
+    url: /machazine/
+  - label: Privacy
+    url: /privacy/
+  - label: Contact
+    url: /contact/
+blogroll:
+  - label: "W.I.S.V. 'Christiaan Huygens'"
+    url: https://ch.tudelft.nl
+  - label: Faculteit EWI
+    url: https://ewi.tudelft.nl
+  - label: LinkedIn CH
+    url: "https://www.linkedin.com/company/w.i.s.v.-'christiaan-huygens'/"
+  - label: TU Delft for Life
+    url: https://www.tudelftforlife.nl/
